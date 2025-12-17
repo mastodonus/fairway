@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fairway.Domain", "Fairway.Domain\Fairway.Domain.csproj", "{E0379AF9-01B5-4A00-8D6A-30838220C6AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fairway.Infrastructure", "Fairway.Infrastructure\Fairway.Infrastructure.csproj", "{3E77D5A5-A72B-4725-9353-873EFE88B312}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fairway.Api", "Fairway.Api\Fairway.Api.csproj", "{9072C96D-7456-4A18-9869-42142C898C50}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E0379AF9-01B5-4A00-8D6A-30838220C6AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0379AF9-01B5-4A00-8D6A-30838220C6AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0379AF9-01B5-4A00-8D6A-30838220C6AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0379AF9-01B5-4A00-8D6A-30838220C6AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E77D5A5-A72B-4725-9353-873EFE88B312}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E77D5A5-A72B-4725-9353-873EFE88B312}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E77D5A5-A72B-4725-9353-873EFE88B312}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E77D5A5-A72B-4725-9353-873EFE88B312}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9072C96D-7456-4A18-9869-42142C898C50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9072C96D-7456-4A18-9869-42142C898C50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9072C96D-7456-4A18-9869-42142C898C50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9072C96D-7456-4A18-9869-42142C898C50}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
