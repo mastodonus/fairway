@@ -1,46 +1,77 @@
 ﻿using Fairway.Domain.Course;
+using Fairway.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace Fairway.Infrastructure.Repositories;
 
 public class CourseRepository : ICourseRepository
 {
-    private readonly DatabaseContext _dbContext;
-    public CourseRepository(DatabaseContext dbContext)
+    /// TODO: Replace sql statements with procedures
+    
+    private readonly IDatabaseContext _dbContext;
+    public CourseRepository(IDatabaseContext dbContext)
     {
         _dbContext = dbContext;
     }
 
     public async Task<Course?> GetOne(Guid id)
     {
-        return await _dbContext.Courses.FindAsync(id);
+        const string sql = "select * from courses where course_id = @id";
+        await using var reader = await _dbContext.ExecuteQuery(sql, new Dictionary<string, object> { { "@course_id", id } });
+        return await reader.ReadAsync()
+            ? MapToCourse(reader)
+            : null;
     }
 
-    public Task<List<Course>> GetMany()
+    public async Task<List<Course>> GetMany()
     {
-        return _dbContext.Courses.AsNoTracking().ToListAsync();
-    }
+        var results = new List<Course>();
 
-    public async Task UpdateAsync(Course course)
-    {
-        _dbContext.Courses.Update(course);
-        await _dbContext.SaveChangesAsync();
-    }
-
-    public async Task Create(Course course)
-    {
-        _dbContext.Courses.Add(course);
-        await _dbContext.SaveChangesAsync();
-    }
-    public async Task DeleteAsync(Guid id)
-    {
-        var Course = await _dbContext.Courses.FindAsync(id);
-        if (Course is null)
+        const string sql = "select * from courses where course_id = @id";
+        await using var reader = await _dbContext.ExecuteQuery(sql, new Dictionary<string, object>());
+        while (await reader.ReadAsync())
         {
-            return;
+            results.Add(MapToCourse(reader)); 
         }
 
-        _dbContext.Courses.Remove(Course);
-        await _dbContext.SaveChangesAsync();
+        return results;
+    }
+
+    public Task Update(Course course)
+    {
+        const string sql = "update courses set name = @name where course_id = @id";
+        return _dbContext.ExecuteNonQuery(sql, new Dictionary<string, object>
+        {
+            { "@course_id", course.Id },
+            { "@name", course.Name },
+        });
+    }
+
+    public Task Create(Course course)
+    {
+        const string sql = "insert into courses (name) values (@name);";
+        return _dbContext.ExecuteNonQuery(sql, new Dictionary<string, object>
+        {
+            { "@name", course.Name },
+        });
+    }
+
+    public Task Delete(Guid id)
+    {
+        const string sql = "delete from courses where course_id = @id";
+        return _dbContext.ExecuteNonQuery(sql, new Dictionary<string, object>
+        {
+            { "@course_id", id },
+        });
+    }
+
+    private Course MapToCourse(NpgsqlDataReader reader)
+    {
+        return new Course
+        {
+            Id = reader.GetSafeGuid("course_id"),
+            Name = reader.GetSafeString("name"),
+        };
     }
 }

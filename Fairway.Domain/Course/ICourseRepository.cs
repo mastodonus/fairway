@@ -4,7 +4,7 @@ public interface ICourseRepository
 {
     Task<Course?> GetOne(Guid id);
     Task<List<Course>> GetMany();
-    Task UpdateAsync(Course course);
+    Task Update(Course course);
     Task Create(Course course);
-    Task DeleteAsync(Guid id);
+    Task Delete(Guid id);
 }
